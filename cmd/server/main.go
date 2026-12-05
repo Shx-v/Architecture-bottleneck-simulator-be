@@ -4,6 +4,7 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"strings"
 
 	"archsim/internal/api"
 )
@@ -16,7 +17,9 @@ func main() {
 		// default here matches the frontend's own default API base URL.
 		port = "8099"
 	}
-	allowedOrigin := os.Getenv("ALLOWED_ORIGIN")
+	// Browsers send Origin without a trailing slash, so strip one if it was
+	// pasted in with the URL; otherwise CORS would never match.
+	allowedOrigin := strings.TrimRight(os.Getenv("ALLOWED_ORIGIN"), "/")
 	if allowedOrigin == "" {
 		allowedOrigin = "http://localhost:5173"
 	}

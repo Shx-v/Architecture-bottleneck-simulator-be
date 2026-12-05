@@ -1,0 +1,15 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: archsim-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      # The deployed frontend's origin (no trailing slash) — CORS only
+      # allows this origin.
+      - key: ALLOWED_ORIGIN
+        value: https://architecture-bottleneck-simulator-fe.onrender.com
