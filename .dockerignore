@@ -1,0 +1,10 @@
+.git
+.gitignore
+.dockerignore
+Dockerfile
+render.yaml
+*.md
+**/*_test.go
+.vscode
+.idea
+*.exe
